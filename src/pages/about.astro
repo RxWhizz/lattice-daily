@@ -1,0 +1,43 @@
+---
+import Page from '../layouts/Page.astro';
+import { live, url } from '../lib/data';
+---
+<Page title="About" description="How Lattice Daily chooses, labels and summarises papers, and what it cannot do." current="about/">
+  <section class="band">
+    <h1>About Lattice Daily</h1>
+    <p class="lead">Every arXiv announcement brings hundreds of papers. Lattice Daily reads the abstracts, labels them by topic and picks ten that deserve attention beyond their niche.</p>
+
+    <h2>How an edition is made</h2>
+    <ol>
+      <li><b>Collect.</b> We take one announcement from the arXiv API: AI, software engineering, hardware, materials, computational and chemical physics, and quantum science.</li>
+      <li><b>Preselect.</b> Fixed rules on categories and keywords keep about 100 papers, with a quota for each field so that small fields are not crowded out.</li>
+      <li><b>Analyse.</b> A language model on our own computer drafts topics and a summary. A second, larger model (Claude, by Anthropic) corrects every draft against the abstract.</li>
+      <li><b>Check.</b> A program removes any figure that is not in the abstract and any quote that is not word for word.</li>
+      <li><b>Pick.</b> The second model marks each paper for contribution, evidence, reach and usefulness. The ten picks follow those marks, spread over fields.</li>
+    </ol>
+
+    <h2>What to keep in mind</h2>
+    <ul>
+      <li>Labels and summaries are written by AI from the abstract only. Nobody has read the full papers, and no person checks each summary.</li>
+      <li>The checks catch invented figures, not every misreading. Follow the link and read the paper before you rely on anything here.</li>
+      <li>arXiv papers are preprints: most have not been peer reviewed.</li>
+      <li>Authors, institutions, venues and citations play no part in the picks. The models never see who wrote a paper.</li>
+      <li>The quotas and the marks are editorial choices, not measurements of quality.</li>
+    </ul>
+
+    <h2>arXiv</h2>
+    <p>Thank you to arXiv for use of its open access interoperability. Titles, authors and abstracts come from arXiv and belong to their authors. Lattice Daily links to the arXiv page of each paper and hosts no PDFs. It is an independent project: arXiv neither reviewed nor endorses it.</p>
+
+    <h2>Privacy</h2>
+    <p>This site sets no cookies, runs no analytics and loads nothing from other companies. Search runs in your browser. The site is hosted on GitHub Pages, which keeps its own server logs.</p>
+
+    <h2>Corrections</h2>
+    <p>Found a wrong label or summary? <a href="https://github.com/RxWhizz/lattice-daily/issues">Open an issue on GitHub</a>.{live && <> New editions are also available by <a href={url('rss.xml')}>RSS</a>.</>}</p>
+  </section>
+</Page>
+<style>
+  h1 { font-size: clamp(1.9rem, 4.6vw, 2.8rem); }
+  .lead { font-size: 1.2rem; margin-top: 16px; }
+  h2 { margin: 38px 0 12px; }
+  ol, ul { margin: 0; padding-inline-start: 1.3em; display: grid; gap: 10px; max-width: 68ch; }
+</style>

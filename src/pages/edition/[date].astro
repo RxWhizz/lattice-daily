@@ -1,0 +1,75 @@
+---
+import Hero from '../../components/Hero.astro';
+import Picks from '../../components/Picks.astro';
+import Page from '../../layouts/Page.astro';
+import { byField, editions, longDate, nodeName, paperUrl, type Edition } from '../../lib/data';
+import { tex } from '../../lib/tex';
+
+export function getStaticPaths() {
+  return editions.map((edition) => ({ params: { date: edition.edition }, props: { edition } }));
+}
+const { edition } = Astro.props as { edition: Edition };
+const groups = byField(edition.papers);
+const picks = new Set(edition.picks);
+---
+<Page title={longDate(edition.edition)} description={`${edition.picks.length} picks and ${edition.papers.length} analysed arXiv papers announced on ${longDate(edition.edition)}.`}>
+  <Hero edition={edition} />
+  <section class="band" aria-label="Picks of the day"><Picks edition={edition} /></section>
+  <section class="band all" id="all">
+    <h2>All {edition.papers.length} papers</h2>
+    <fieldset hidden>
+      <legend class="small soft">Show</legend>
+      <label><input type="radio" name="field" value="" checked /><span>Everything</span></label>
+      {groups.map((g) => (
+        <label><input type="radio" name="field" value={g.id} /><span>{g.name} <small>{g.papers.length}</small></span></label>
+      ))}
+    </fieldset>
+    {groups.map((g) => (
+      <div class="group" data-field={g.id}>
+        <h3>{g.name}</h3>
+        <ul>
+          {g.papers.map((p) => (
+            <li>
+              <a href={paperUrl(p)} set:html={tex(p.title)} />
+              <span class="small soft">
+                {picks.has(p.arxiv_id) && <b>Pick</b>}
+                {p.labels.filter((l) => l.main).slice(0, 3).map((l) => nodeName(l.id)).join(', ')}
+                {!p.reviewed && ' (not reviewed yet)'}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+</Page>
+<script>
+  const root = document.querySelector('#all')!;
+  const box = root.querySelector('fieldset')!;
+  box.hidden = false;
+  box.addEventListener('change', () => {
+    const field = box.querySelector<HTMLInputElement>('input:checked')!.value;
+    for (const g of root.querySelectorAll<HTMLElement>('.group')) g.hidden = !!field && g.dataset.field !== field;
+  });
+</script>
+<style>
+  .all { border-top: 1px solid var(--line); }
+  fieldset { border: 0; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  fieldset[hidden] { display: none; }
+  legend { padding: 0; margin-bottom: 6px; }
+  label { position: relative; }
+  input { position: absolute; inset: 0; opacity: 0; min-height: 0; cursor: pointer; }
+  label span { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 6px; }
+  label small { color: var(--soft); }
+  input:checked + span { background: var(--blue); border-color: var(--blue); color: #fff; }
+  input:checked + span small { color: #d6dffc; }
+  input:focus-visible + span { outline: 3px solid var(--link); outline-offset: 2px; }
+  .group { margin-top: 34px; }
+  h3 { font-size: 1.2rem; font-weight: 750; }
+  ul { list-style: none; padding: 0; margin: 8px 0 0; }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 2px 40px; padding: 11px 0; border-top: 1px solid var(--line); }
+  li a { color: var(--ink); text-decoration: none; }
+  li a:hover { color: var(--link); text-decoration: underline; }
+  b { background: var(--lemon); color: #14171f; border-radius: 4px; padding: 1px 7px; margin-inline-end: 6px; font-weight: 650; }
+  @media (max-width: 760px) { li { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,13 @@
+---
+import { longDate, type Edition } from '../lib/data';
+import Lattice from './Lattice.astro';
+interface Props { edition: Edition }
+const { edition } = Astro.props;
+---
+<div class="hero band">
+  <h1>{longDate(edition.edition)}</h1>
+  <p class="lead">
+    arXiv announced {edition.announced.toLocaleString('en-US')} papers in our fields. We analysed {edition.papers.length} abstracts and picked {edition.picks.length}.
+  </p>
+  <Lattice edition={edition} />
+</div>

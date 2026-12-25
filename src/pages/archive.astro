@@ -1,0 +1,32 @@
+---
+import Page from '../layouts/Page.astro';
+import { editionUrl, editions, longDate, monthName, picksOf } from '../lib/data';
+import { tex } from '../lib/tex';
+const months = [...new Set(editions.map((e) => monthName(e.edition)))];
+---
+<Page title="Archive" description="Every edition of Lattice Daily." current="archive/" index={editions.length > 0}>
+  <section class="band">
+    <h1>Archive</h1>
+    {months.map((m) => (
+      <h2>{m}</h2>
+      <ul>
+        {editions.filter((e) => monthName(e.edition) === m).map((e) => (
+          <li>
+            <a href={editionUrl(e)}>{longDate(e.edition).replace(/ \d{4}$/, '')}</a>
+            <p set:html={tex(picksOf(e)[0]?.title ?? '')} />
+            <span class="small soft">{e.papers.length} papers</span>
+          </li>
+        ))}
+      </ul>
+    ))}
+    {editions.length === 0 && <p>The first edition is on its way.</p>}
+  </section>
+</Page>
+<style>
+  h1 { font-size: clamp(1.9rem, 4.6vw, 2.8rem); }
+  h2 { margin-top: 34px; }
+  ul { list-style: none; padding: 0; margin: 12px 0 0; }
+  li { display: grid; grid-template-columns: 240px minmax(0, 1fr) auto; gap: 2px 32px; padding: 14px 0; border-top: 1px solid var(--line); }
+  li a { font-weight: 650; }
+  @media (max-width: 760px) { li { grid-template-columns: minmax(0, 1fr); } }
+</style>

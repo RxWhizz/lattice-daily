@@ -1,0 +1,46 @@
+---
+// The edition as a lattice: one point per paper, one row per field, the picks lit.
+import { byField, paperUrl, type Edition } from '../lib/data';
+import { plain } from '../lib/tex';
+interface Props { edition: Edition }
+const { edition } = Astro.props;
+const picks = new Set(edition.picks);
+const rows = byField(edition.papers).map((g) => ({
+  ...g,
+  papers: [...g.papers].sort((a, b) => +picks.has(b.arxiv_id) - +picks.has(a.arxiv_id)),
+}));
+---
+<figure>
+  <div class="rows" aria-hidden="true">
+    {rows.map((g) => (
+      <div class="row">
+        <span>{g.name}</span>
+        <div>
+          {g.papers.map((p) => (
+            <a href={paperUrl(p)} tabindex="-1" title={plain(p.title)} class:list={[{ lit: picks.has(p.arxiv_id) }]} />
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+  <figcaption>Each point is a paper; the {edition.picks.length} picks are lit.</figcaption>
+</figure>
+<style>
+  figure { margin: clamp(22px, 4vw, 36px) 0 0; }
+  .rows { display: grid; gap: 7px; }
+  .row { display: grid; grid-template-columns: 190px 1fr; gap: 16px; align-items: center; }
+  .row span { font-size: 0.93rem; line-height: 1.2; text-align: end; }
+  .row div { display: flex; flex-wrap: wrap; gap: 5px 9px; }
+  .row:nth-child(even) div { padding-inline-start: 13px; }
+  a { width: 17px; height: 17px; border-radius: 50%; background: #7f9bf5; }
+  a:hover { background: #fff; }
+  a.lit { background: var(--lemon); box-shadow: 0 0 0 3px rgb(255 228 92 / 0.32); }
+  figcaption { margin-top: 18px; font-size: 0.93rem; color: #d6dffc; }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 104px 1fr; gap: 12px; align-items: start; }
+    .row span { font-size: 0.82rem; }
+    .row div { gap: 5px 7px; }
+    .row:nth-child(even) div { padding-inline-start: 10px; }
+    a { width: 14px; height: 14px; }
+  }
+</style>

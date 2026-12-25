@@ -1,0 +1,7 @@
+---
+import { nodeName, type Paper } from '../lib/data';
+interface Props { paper: Paper; all?: boolean }
+const { paper, all = false } = Astro.props;
+const labels = paper.labels.filter((l) => all || l.main);
+---
+{labels.length > 0 && <ul class="topics" aria-label="Topics">{labels.map((l) => <li>{nodeName(l.id)}</li>)}</ul>}

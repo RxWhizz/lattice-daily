@@ -1,0 +1,105 @@
+---
+import Page from '../layouts/Page.astro';
+import { editions, url } from '../lib/data';
+---
+<Page title="Search" description="Search every paper in Lattice Daily by words, field, topic and type." current="search/" index={editions.length > 0}>
+  <section class="band">
+    <h1>Search</h1>
+    <form id="search" role="search" data-engine={url('pagefind/pagefind.js')}>
+      <label class="words">Words<input id="q" name="q" type="search" autocomplete="off" placeholder="perovskite, KV cache, error correction" /></label>
+      <label>Field<select id="field" name="field"><option value="">Any</option></select></label>
+      <label>Topic<select id="topic" name="topic"><option value="">Any</option></select></label>
+      <label>Type<select id="type" name="type"><option value="">Any</option></select></label>
+    </form>
+    <p id="status" class="soft" role="status">Loading the search index.</p>
+    <ol id="results"></ol>
+    <button id="more" class="button" type="button" hidden>Show more</button>
+    <noscript><p>Search needs JavaScript. The archive lists every paper without it.</p></noscript>
+  </section>
+</Page>
+<script>
+  interface Hit { url: string; excerpt: string; meta: Record<string, string> }
+  interface Engine {
+    init(): Promise<void>;
+    filters(): Promise<Record<string, Record<string, number>>>;
+    search(q: string | null, o: object): Promise<{ results: { data(): Promise<Hit> }[] }>;
+  }
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>('search'), status = $('status'), list = $('results'), more = $('more');
+  const q = $<HTMLInputElement>('q');
+  const selects = ['field', 'topic', 'type'].map((id) => $<HTMLSelectElement>(id));
+  const PAGE = 20;
+  let turn = 0;
+
+  function row(hit: Hit) {
+    const li = document.createElement('li'), a = document.createElement('a');
+    const p = document.createElement('p'), date = document.createElement('span');
+    a.href = hit.url;
+    a.textContent = hit.meta.title;
+    // The excerpt is escaped text in which the engine only adds <mark>; keep nothing else.
+    for (const part of new DOMParser().parseFromString(hit.excerpt, 'text/html').body.childNodes) {
+      const node = document.createElement(part.nodeName === 'MARK' ? 'mark' : 'span');
+      node.textContent = part.textContent;
+      p.append(node);
+    }
+    date.textContent = hit.meta.date;
+    date.className = 'small soft';
+    li.append(a, p, date);
+    return li;
+  }
+
+  async function run(engine: Engine) {
+    const mine = ++turn;
+    const words = q.value.trim();
+    const filters = Object.fromEntries(selects.filter((s) => s.value).map((s) => [s.id, s.value]));
+    const params = new URLSearchParams({ ...(words && { q: words }), ...filters });
+    history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
+    // Without words, the newest papers come first; with words, the best matches.
+    const { results } = await engine.search(words || null, { filters, ...(!words && { sort: { date: 'desc' } }) });
+    if (mine !== turn) return;
+    status.textContent = results.length === 1 ? '1 paper' : `${results.length.toLocaleString('en-US')} papers`;
+    if (!results.length) status.textContent = 'No papers match. Try fewer words or another topic.';
+    list.replaceChildren();
+    let shown = 0;
+    const next = async () => {
+      const hits = await Promise.all(results.slice(shown, shown + PAGE).map((r) => r.data()));
+      if (mine !== turn) return;
+      shown += hits.length;
+      list.append(...hits.map(row));
+      more.hidden = shown >= results.length;
+    };
+    more.onclick = next;
+    await next();
+  }
+
+  try {
+    const engine: Engine = await import(/* @vite-ignore */ new URL(form.dataset.engine!, location.href).href);
+    await engine.init();
+    const known = await engine.filters();
+    const params = new URLSearchParams(location.search);
+    for (const s of selects) {
+      for (const [name, n] of Object.entries(known[s.id] ?? {}).sort(([a], [b]) => a.localeCompare(b)))
+        s.add(new Option(`${name} (${n})`, name));
+      s.value = params.get(s.id) ?? '';
+      if (s.selectedIndex < 0) s.value = '';
+    }
+    q.value = params.get('q') ?? '';
+    let timer = 0;
+    form.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => run(engine), 180); });
+    form.addEventListener('submit', (e) => { e.preventDefault(); run(engine); });
+    await run(engine);
+  } catch {
+    status.textContent = 'Search could not be loaded. Reload the page, or browse the archive.';
+  }
+</script>
+<style>
+  h1 { font-size: clamp(1.9rem, 4.6vw, 2.8rem); }
+  form { display: grid; grid-template-columns: 2fr 1fr 1.4fr 1.2fr; gap: 14px; margin: 24px 0 18px; }
+  label { display: grid; gap: 5px; font-size: 0.93rem; font-weight: 600; }
+  ol { list-style: none; padding: 0; margin: 14px 0 24px; }
+  ol :global(li) { display: grid; gap: 4px; padding: 16px 0; border-top: 1px solid var(--line); }
+  ol :global(a) { font-weight: 650; font-size: 1.1rem; line-height: 1.3; }
+  ol :global(mark) { background: var(--lemon); color: #14171f; border-radius: 2px; }
+  @media (max-width: 860px) { form { grid-template-columns: 1fr 1fr; } .words { grid-column: 1 / -1; } }
+  @media (max-width: 480px) { form { grid-template-columns: 1fr; } }
+</style>
