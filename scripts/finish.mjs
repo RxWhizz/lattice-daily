@@ -18,7 +18,7 @@ if (live) {
   const { errors, page_count } = await index.addDirectory({ path: out });
   if (errors.length || !page_count) throw new Error(`search index: ${page_count} pages. ${errors}`);
   await index.writeFiles({ outputPath: join(out, 'pagefind') });
-  console.log(`search: ${page_count} papers indexed`);
+  console.log(`search: ${page_count} pages read for search`);
 }
 await pagefind.close();
 
