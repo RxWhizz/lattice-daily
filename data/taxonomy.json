@@ -1,0 +1,550 @@
+{
+ "version": "2026.12-v1",
+ "nodes": {
+  "ai": {
+   "label": "Artificial intelligence",
+   "group": "domain",
+   "parent": null
+  },
+  "ai.llm": {
+   "label": "Large language models",
+   "group": "domain",
+   "parent": "ai"
+  },
+  "ai.reasoning": {
+   "label": "Reasoning models",
+   "group": "domain",
+   "parent": "ai"
+  },
+  "ai.multimodal": {
+   "label": "Multimodal models",
+   "group": "domain",
+   "parent": "ai"
+  },
+  "ai.transformers": {
+   "label": "Transformer architectures (research)",
+   "group": "domain",
+   "parent": "ai"
+  },
+  "ai.foundation_models": {
+   "label": "Foundation models",
+   "group": "domain",
+   "parent": "ai"
+  },
+  "ai.rl": {
+   "label": "Reinforcement learning",
+   "group": "domain",
+   "parent": "ai"
+  },
+  "ai.post_training": {
+   "label": "Fine-tuning and post-training",
+   "group": "domain",
+   "parent": "ai"
+  },
+  "ai.rag": {
+   "label": "Retrieval-augmented generation",
+   "group": "domain",
+   "parent": "ai"
+  },
+  "ai.evaluation": {
+   "label": "Model evaluation and benchmarks",
+   "group": "domain",
+   "parent": "ai"
+  },
+  "agents": {
+   "label": "Agentic AI",
+   "group": "domain",
+   "parent": null
+  },
+  "agents.autonomous": {
+   "label": "Autonomous agents",
+   "group": "domain",
+   "parent": "agents"
+  },
+  "agents.multi_agent": {
+   "label": "Multi-agent systems",
+   "group": "domain",
+   "parent": "agents"
+  },
+  "agents.tool_use": {
+   "label": "Tool calling",
+   "group": "domain",
+   "parent": "agents"
+  },
+  "agents.planning": {
+   "label": "Planning and decision-making",
+   "group": "domain",
+   "parent": "agents"
+  },
+  "agents.memory": {
+   "label": "Agent memory",
+   "group": "domain",
+   "parent": "agents"
+  },
+  "agents.optimization": {
+   "label": "Agent optimization",
+   "group": "domain",
+   "parent": "agents"
+  },
+  "agents.research_workflows": {
+   "label": "Autonomous research workflows",
+   "group": "domain",
+   "parent": "agents"
+  },
+  "swe": {
+   "label": "AI for coding and software engineering",
+   "group": "domain",
+   "parent": null
+  },
+  "swe.coding_agents": {
+   "label": "Coding agents",
+   "group": "domain",
+   "parent": "swe"
+  },
+  "swe.automated_development": {
+   "label": "Automated software development",
+   "group": "domain",
+   "parent": "swe"
+  },
+  "swe.code_generation": {
+   "label": "Code generation and completion",
+   "group": "domain",
+   "parent": "swe"
+  },
+  "swe.debugging_testing": {
+   "label": "Automated debugging and testing",
+   "group": "domain",
+   "parent": "swe"
+  },
+  "swe.repository_reasoning": {
+   "label": "Repository-level reasoning",
+   "group": "domain",
+   "parent": "swe"
+  },
+  "swe.program_synthesis": {
+   "label": "Program synthesis",
+   "group": "domain",
+   "parent": "swe"
+  },
+  "swe.software_architecture": {
+   "label": "Software architecture",
+   "group": "domain",
+   "parent": "swe"
+  },
+  "swe.developer_tools": {
+   "label": "Developer tools",
+   "group": "domain",
+   "parent": "swe"
+  },
+  "swe.coding_benchmarks": {
+   "label": "Coding benchmarks",
+   "group": "domain",
+   "parent": "swe"
+  },
+  "swe.scientific_programming": {
+   "label": "AI-assisted scientific programming",
+   "group": "domain",
+   "parent": "swe"
+  },
+  "infra": {
+   "label": "AI infrastructure",
+   "group": "domain",
+   "parent": null
+  },
+  "infra.inference": {
+   "label": "Inference optimization",
+   "group": "domain",
+   "parent": "infra"
+  },
+  "infra.quantization": {
+   "label": "Quantization",
+   "group": "domain",
+   "parent": "infra"
+  },
+  "infra.compression": {
+   "label": "Model compression",
+   "group": "domain",
+   "parent": "infra"
+  },
+  "infra.efficient_training": {
+   "label": "Efficient training",
+   "group": "domain",
+   "parent": "infra"
+  },
+  "infra.distributed": {
+   "label": "Distributed computing",
+   "group": "domain",
+   "parent": "infra"
+  },
+  "infra.hardware": {
+   "label": "Hardware acceleration",
+   "group": "domain",
+   "parent": "infra"
+  },
+  "infra.token_efficiency": {
+   "label": "Token efficiency",
+   "group": "domain",
+   "parent": "infra"
+  },
+  "science": {
+   "label": "Scientific computing and research",
+   "group": "domain",
+   "parent": null
+  },
+  "science.ai4science": {
+   "label": "AI for science",
+   "group": "domain",
+   "parent": "science"
+  },
+  "science.ai4science.discovery": {
+   "label": "AI-driven scientific discovery",
+   "group": "domain",
+   "parent": "science.ai4science"
+  },
+  "science.ai4science.autonomous_labs": {
+   "label": "Autonomous laboratories",
+   "group": "domain",
+   "parent": "science.ai4science"
+  },
+  "science.ai4science.foundation_models": {
+   "label": "Scientific foundation models",
+   "group": "domain",
+   "parent": "science.ai4science"
+  },
+  "science.ai4materials": {
+   "label": "AI for materials",
+   "group": "domain",
+   "parent": "science"
+  },
+  "science.ai4materials.interatomic_potentials": {
+   "label": "ML interatomic potentials",
+   "group": "domain",
+   "parent": "science.ai4materials"
+  },
+  "science.ai4materials.generative": {
+   "label": "Generative materials models",
+   "group": "domain",
+   "parent": "science.ai4materials"
+  },
+  "science.ai4materials.screening": {
+   "label": "ML-accelerated screening",
+   "group": "domain",
+   "parent": "science.ai4materials"
+  },
+  "science.ai4materials.inverse_design": {
+   "label": "Materials discovery and inverse design",
+   "group": "domain",
+   "parent": "science.ai4materials"
+  },
+  "science.materials": {
+   "label": "Materials science",
+   "group": "domain",
+   "parent": "science"
+  },
+  "science.physics": {
+   "label": "Computational physics",
+   "group": "domain",
+   "parent": "science"
+  },
+  "science.physics.electronic_structure": {
+   "label": "Electronic structure theory",
+   "group": "domain",
+   "parent": "science.physics"
+  },
+  "science.physics.condensed_matter": {
+   "label": "Computational condensed matter",
+   "group": "domain",
+   "parent": "science.physics"
+  },
+  "science.quantum": {
+   "label": "Quantum science",
+   "group": "domain",
+   "parent": "science"
+  },
+  "science.quantum.computing": {
+   "label": "Quantum computing",
+   "group": "domain",
+   "parent": "science.quantum"
+  },
+  "science.quantum.algorithms": {
+   "label": "Quantum algorithms",
+   "group": "domain",
+   "parent": "science.quantum"
+  },
+  "science.quantum.simulation": {
+   "label": "Quantum simulation",
+   "group": "domain",
+   "parent": "science.quantum"
+  },
+  "science.quantum.ml": {
+   "label": "Quantum machine learning",
+   "group": "domain",
+   "parent": "science.quantum"
+  },
+  "science.energy": {
+   "label": "Semiconductors and energy",
+   "group": "domain",
+   "parent": "science"
+  },
+  "science.energy.semiconductors": {
+   "label": "Semiconductors",
+   "group": "domain",
+   "parent": "science.energy"
+  },
+  "science.energy.photovoltaics": {
+   "label": "Photovoltaics",
+   "group": "domain",
+   "parent": "science.energy"
+  },
+  "science.energy.storage": {
+   "label": "Energy materials and storage",
+   "group": "domain",
+   "parent": "science.energy"
+  },
+  "method.simulation": {
+   "label": "Simulation methods",
+   "group": "method",
+   "parent": null
+  },
+  "method.dft": {
+   "label": "Density functional theory",
+   "group": "method",
+   "parent": "method.simulation"
+  },
+  "method.molecular_dynamics": {
+   "label": "Molecular dynamics",
+   "group": "method",
+   "parent": "method.simulation"
+  },
+  "method.ab_initio": {
+   "label": "Ab initio methods",
+   "group": "method",
+   "parent": "method.simulation"
+  },
+  "method.monte_carlo": {
+   "label": "Monte Carlo",
+   "group": "method",
+   "parent": "method.simulation"
+  },
+  "method.learning": {
+   "label": "Learning methods",
+   "group": "method",
+   "parent": null
+  },
+  "method.supervised": {
+   "label": "Supervised learning",
+   "group": "method",
+   "parent": "method.learning"
+  },
+  "method.self_supervised": {
+   "label": "Self-supervised pretraining",
+   "group": "method",
+   "parent": "method.learning"
+  },
+  "method.active_learning": {
+   "label": "Active learning",
+   "group": "method",
+   "parent": "method.learning"
+  },
+  "method.bayesian_optimization": {
+   "label": "Bayesian optimization",
+   "group": "method",
+   "parent": "method.learning"
+  },
+  "method.distillation": {
+   "label": "Knowledge distillation",
+   "group": "method",
+   "parent": "method.learning"
+  },
+  "method.high_throughput": {
+   "label": "High-throughput screening",
+   "group": "method",
+   "parent": null
+  },
+  "method.theory": {
+   "label": "Analytical theory",
+   "group": "method",
+   "parent": null
+  },
+  "method.experiment": {
+   "label": "Experimental study",
+   "group": "method",
+   "parent": null
+  },
+  "arch.transformer": {
+   "label": "Transformer",
+   "group": "architecture",
+   "parent": null
+  },
+  "arch.mixture_of_experts": {
+   "label": "Mixture of experts",
+   "group": "architecture",
+   "parent": null
+  },
+  "arch.state_space": {
+   "label": "State-space models",
+   "group": "architecture",
+   "parent": null
+  },
+  "arch.diffusion": {
+   "label": "Diffusion models",
+   "group": "architecture",
+   "parent": null
+  },
+  "arch.gnn": {
+   "label": "Graph neural networks",
+   "group": "architecture",
+   "parent": null
+  },
+  "arch.gnn.equivariant": {
+   "label": "Equivariant GNNs",
+   "group": "architecture",
+   "parent": "arch.gnn"
+  },
+  "arch.cnn": {
+   "label": "Convolutional networks",
+   "group": "architecture",
+   "parent": null
+  },
+  "arch.variational_quantum": {
+   "label": "Variational quantum circuits",
+   "group": "architecture",
+   "parent": null
+  },
+  "material.perovskites": {
+   "label": "Perovskites",
+   "group": "material",
+   "parent": null
+  },
+  "material.2d": {
+   "label": "2D materials",
+   "group": "material",
+   "parent": null
+  },
+  "material.nanomaterials": {
+   "label": "Nanomaterials",
+   "group": "material",
+   "parent": null
+  },
+  "material.polymers": {
+   "label": "Polymers",
+   "group": "material",
+   "parent": null
+  },
+  "material.surfaces": {
+   "label": "Surfaces and interfaces",
+   "group": "material",
+   "parent": null
+  },
+  "material.oxides": {
+   "label": "Oxides",
+   "group": "material",
+   "parent": null
+  },
+  "material.electrodes": {
+   "label": "Battery electrodes and electrolytes",
+   "group": "material",
+   "parent": null
+  },
+  "app.photovoltaics": {
+   "label": "Photovoltaics",
+   "group": "application",
+   "parent": null
+  },
+  "app.optoelectronics": {
+   "label": "Optoelectronics",
+   "group": "application",
+   "parent": null
+  },
+  "app.batteries": {
+   "label": "Batteries",
+   "group": "application",
+   "parent": null
+  },
+  "app.catalysis": {
+   "label": "Catalysis",
+   "group": "application",
+   "parent": null
+  },
+  "app.energy_storage": {
+   "label": "Energy storage",
+   "group": "application",
+   "parent": null
+  },
+  "app.software_development": {
+   "label": "Software development",
+   "group": "application",
+   "parent": null
+  },
+  "app.scientific_discovery": {
+   "label": "Scientific discovery",
+   "group": "application",
+   "parent": null
+  },
+  "app.chip_design": {
+   "label": "Chip and hardware design",
+   "group": "application",
+   "parent": null
+  },
+  "type.paper": {
+   "label": "Research paper",
+   "group": "article_type",
+   "parent": null
+  },
+  "type.paper.empirical": {
+   "label": "Empirical study",
+   "group": "article_type",
+   "parent": "type.paper"
+  },
+  "type.paper.theoretical": {
+   "label": "Theoretical study",
+   "group": "article_type",
+   "parent": "type.paper"
+  },
+  "type.paper.survey": {
+   "label": "Survey or review",
+   "group": "article_type",
+   "parent": "type.paper"
+  },
+  "type.paper.position": {
+   "label": "Position paper",
+   "group": "article_type",
+   "parent": "type.paper"
+  },
+  "type.resource": {
+   "label": "Models, tools and resources",
+   "group": "article_type",
+   "parent": null
+  },
+  "type.resource.open_model": {
+   "label": "Open-source model",
+   "group": "article_type",
+   "parent": "type.resource"
+  },
+  "type.resource.software": {
+   "label": "Scientific software",
+   "group": "article_type",
+   "parent": "type.resource"
+  },
+  "type.resource.library": {
+   "label": "Developer library",
+   "group": "article_type",
+   "parent": "type.resource"
+  },
+  "type.resource.dataset": {
+   "label": "Dataset",
+   "group": "article_type",
+   "parent": "type.resource"
+  },
+  "type.resource.benchmark": {
+   "label": "Benchmark",
+   "group": "article_type",
+   "parent": "type.resource"
+  },
+  "type.resource.framework": {
+   "label": "Research framework",
+   "group": "article_type",
+   "parent": "type.resource"
+  }
+ }
+}
