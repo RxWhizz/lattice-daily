@@ -30,6 +30,18 @@ export function tex(source: string): string {
     .join('');
 }
 
+const LOW = '₀₁₂₃₄₅₆₇₈₉', HIGH = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const digits = (set: string) => (_: string, a?: string, b?: string) =>
+  (a ?? b ?? '').replace(/\d/g, (d) => set[+d]);
+
+/** One formula as plain characters: ZrTe$_3$ -> ZrTe₃ */
+const flat = (formula: string) =>
+  formula
+    .replace(/_(?:\{(\d+)\}|(\d))/g, digits(LOW))
+    .replace(/\^(?:\{(\d+)\}|(\d))/g, digits(HIGH))
+    .replace(/\\(?:mathrm|text|rm|mathbf)\b|[{}]/g, '')
+    .replace(/\\([a-zA-Z]+)/g, '$1');
+
 /** The same text without markup, for titles, feeds and search. */
 export const plain = (source: string) =>
-  prose(source.replace(/(?<!\\)\$([^$]+)(?<!\\)\$/g, (_, f: string) => f.replace(/\\(?:mathrm|text|rm)\b|[{}]/g, '').replace(/\\([a-zA-Z]+)/g, '$1')));
+  prose(source.replace(/(?<!\\)\$([^$]+)(?<!\\)\$/g, (_, f: string) => flat(f)));

@@ -86,7 +86,10 @@ export const monthName = (iso: string) => format(iso, { month: 'long', year: 'nu
 export function teaser(p: Paper): string {
   if (p.summary) return p.summary;
   const words = p.abstract.split(' ');
-  return words.length > 60 ? `${words.slice(0, 60).join(' ')} …` : p.abstract;
+  let end = 60;
+  // never cut inside a formula
+  while (end < words.length && words.slice(0, end).join(' ').split('$').length % 2 === 0) end++;
+  return end < words.length ? `${words.slice(0, end).join(' ')} …` : p.abstract;
 }
 
 export function authorLine(p: Paper, max = 3): string {

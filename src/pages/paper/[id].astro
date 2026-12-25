@@ -19,7 +19,7 @@ const facts = [type, p.code_released && 'Code released', p.dataset_released && '
 <Page title={title} description={plain(p.summary ?? p.abstract).slice(0, 220)}>
   <article class="band" data-pagefind-body>
     <p class="small"><a href={editionUrl(edition)}>{longDate(edition.edition)}</a></p>
-    <h1 data-pagefind-meta="title" set:html={tex(p.title)} />
+    <h1 data-pagefind-meta="title[data-title]" data-title={title} set:html={tex(p.title)} />
     <p class="soft">{p.authors.join(', ')}</p>
     <p class="act" data-pagefind-ignore>
       <a class="button" href={arxivUrl(p)}>Read it on arXiv</a>
