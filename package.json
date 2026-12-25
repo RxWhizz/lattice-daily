@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "check": "astro check",
+    "check": "astro check && node --test scripts/tex.test.mjs",
     "build": "astro build && node scripts/finish.mjs"
   },
   "dependencies": {

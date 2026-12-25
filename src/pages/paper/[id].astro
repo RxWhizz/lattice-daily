@@ -2,7 +2,7 @@
 import Topics from '../../components/Topics.astro';
 import Page from '../../layouts/Page.astro';
 import { arxivUrl, editionUrl, editions, fieldName, figure, longDate, nodeName, shortDate, slug, tight, type Edition, type Paper } from '../../lib/data';
-import { plain, tex } from '../../lib/tex';
+import { plain, tex, unit } from '../../lib/tex';
 
 export function getStaticPaths() {
   // A paper belongs to one edition; if it ever appears in two, the newest wins.
@@ -52,7 +52,7 @@ const facts = [type, p.code_released && 'Code released', p.dataset_released && '
               <div>
                 <dt set:html={tex(r.metric)} />
                 <dd>
-                  <strong>{figure(r)}{r.unit && <small class:list={[{ tight: tight(r) }]}>{r.unit}</small>}</strong>
+                  <strong>{figure(r)}{r.unit && <small class:list={[{ tight: tight(r) }]}>{unit(r.unit)}</small>}</strong>
                   <q class="small" set:html={tex(r.evidence)} />
                 </dd>
               </div>

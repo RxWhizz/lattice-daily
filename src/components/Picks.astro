@@ -1,6 +1,6 @@
 ---
 import { authorLine, figure, paperUrl, picksOf, teaser, tight, type Edition } from '../lib/data';
-import { tex } from '../lib/tex';
+import { tex, unit } from '../lib/tex';
 import Topics from './Topics.astro';
 interface Props { edition: Edition }
 const picks = picksOf(Astro.props.edition);
@@ -17,7 +17,7 @@ const picks = picksOf(Astro.props.edition);
         </div>
         {p.results[0] && (
           <p class="key">
-            <strong>{figure(p.results[0])}{p.results[0].unit && <small class:list={[{ tight: tight(p.results[0]) }]}>{p.results[0].unit}</small>}</strong>
+            <strong>{figure(p.results[0])}{p.results[0].unit && <small class:list={[{ tight: tight(p.results[0]) }]}>{unit(p.results[0].unit)}</small>}</strong>
             <span set:html={tex(p.results[0].metric)} />
           </p>
         )}

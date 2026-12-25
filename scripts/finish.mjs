@@ -1,7 +1,8 @@
 // After `astro build`: index the papers for search, then check what will be published.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 import * as pagefind from 'pagefind';
+import { mathText } from '../src/lib/tex.ts';
 
 const out = resolve(process.env.LATTICE_OUT ?? 'dist');
 const data = resolve(process.env.LATTICE_DATA ?? 'data');
@@ -15,8 +16,17 @@ const files = (dir) =>
 const live = JSON.parse(readFileSync(join(data, 'site.json'), 'utf8')).status === 'live';
 if (live) {
   const { index } = await pagefind.createIndex();
-  const { errors, page_count } = await index.addDirectory({ path: out });
-  if (errors.length || !page_count) throw new Error(`search index: ${page_count} pages. ${errors}`);
+  // Only papers are searched. Their formulas are read as text: ZrO2, not a tree of symbols.
+  const asText = (math) => mathText(math, true).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let page_count = 0;
+  for (const page of files(join(out, 'paper')).filter((f) => f.endsWith('index.html'))) {
+    const content = readFileSync(page, 'utf8').replace(/<math[\s\S]*?<\/math>/g, asText);
+    const url = `/${relative(out, page).replace(/index\.html$/, '')}`;
+    const { errors } = await index.addHTMLFile({ url, content });
+    if (errors.length) throw new Error(`search index: ${page}: ${errors}`);
+    page_count++;
+  }
+  if (!page_count) throw new Error('search index: no papers');
   await index.writeFiles({ outputPath: join(out, 'pagefind') });
   console.log(`search: ${page_count} pages read for search`);
 }
