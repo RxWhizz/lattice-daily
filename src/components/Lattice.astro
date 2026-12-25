@@ -10,8 +10,8 @@ const rows = byField(edition.papers).map((g) => ({
   papers: [...g.papers].sort((a, b) => +picks.has(b.arxiv_id) - +picks.has(a.arxiv_id)),
 }));
 ---
-<figure>
-  <div class="rows" aria-hidden="true">
+<figure aria-hidden="true">
+  <div class="rows">
     {rows.map((g) => (
       <div class="row">
         <span>{g.name}</span>
@@ -23,7 +23,6 @@ const rows = byField(edition.papers).map((g) => ({
       </div>
     ))}
   </div>
-  <figcaption>Each point is a paper; the {edition.picks.length} picks are lit.</figcaption>
 </figure>
 <style>
   figure { margin: clamp(22px, 4vw, 36px) 0 0; }
@@ -35,7 +34,6 @@ const rows = byField(edition.papers).map((g) => ({
   a { width: 17px; height: 17px; border-radius: 50%; background: #7f9bf5; }
   a:hover { background: #fff; }
   a.lit { background: var(--lemon); box-shadow: 0 0 0 3px rgb(255 228 92 / 0.32); }
-  figcaption { margin-top: 18px; font-size: 0.93rem; color: #d6dffc; }
   @media (max-width: 640px) {
     .row { grid-template-columns: 104px 1fr; gap: 12px; align-items: start; }
     .row span { font-size: 0.82rem; }
