@@ -1,5 +1,5 @@
 ---
-import { authorLine, figure, paperUrl, picksOf, tight, type Edition } from '../lib/data';
+import { authorLine, figure, paperUrl, picksOf, teaser, tight, type Edition } from '../lib/data';
 import { tex } from '../lib/tex';
 import Topics from './Topics.astro';
 interface Props { edition: Edition }
@@ -12,7 +12,7 @@ const picks = picksOf(Astro.props.edition);
         <div class="text">
           <h2><a href={paperUrl(p)} set:html={tex(p.title)} /></h2>
           <p class="soft small">{authorLine(p)}</p>
-          <p set:html={tex(p.summary ?? '')} />
+          <p set:html={tex(teaser(p))} />
           <Topics paper={p} />
         </div>
         {p.results[0] && (

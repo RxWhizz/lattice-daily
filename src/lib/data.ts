@@ -9,7 +9,7 @@ export interface Paper {
   labels: Label[]; article_type: string | null; keywords: string[]; summary: string | null;
   results: Result[]; limitations: string[]; code_released: boolean; dataset_released: boolean;
 }
-export interface Edition { edition: string; announced: number; picks: string[]; papers: Paper[] }
+export interface Edition { edition: string; announced: number; summaries: boolean; picks: string[]; papers: Paper[] }
 interface Node { label: string; group: string; parent: string | null }
 
 // The private pipeline points this at its own folder to preview an edition before publishing it.
@@ -81,6 +81,13 @@ export const longDate = (iso: string) =>
 export const shortDate = (iso: string) =>
   format(iso, { day: 'numeric', month: 'short', year: 'numeric' });
 export const monthName = (iso: string) => format(iso, { month: 'long', year: 'numeric' });
+
+/** The summary, or the start of the abstract when an edition has no AI-written text. */
+export function teaser(p: Paper): string {
+  if (p.summary) return p.summary;
+  const words = p.abstract.split(' ');
+  return words.length > 60 ? `${words.slice(0, 60).join(' ')} …` : p.abstract;
+}
 
 export function authorLine(p: Paper, max = 3): string {
   const names = p.authors.slice(0, max).join(', ');
