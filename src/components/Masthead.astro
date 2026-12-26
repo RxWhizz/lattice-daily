@@ -1,0 +1,32 @@
+---
+import { editions, editionUrl, live, longDate, url, type Edition } from '../lib/data';
+/** `name`: the name of the paper is the title of the page. */
+interface Props { current?: string; edition?: Edition; name?: boolean }
+const { current, edition = editions[0], name = false } = Astro.props;
+const nav = live ? [['archive/', 'Archive'], ['search/', 'Search'], ['about/', 'About']] : [['about/', 'About']];
+const Title = name ? 'h1' : 'p';
+---
+<header>
+  <div class="meta ui">
+    {edition && <p><a href={editionUrl(edition)}><time datetime={edition.edition}>{longDate(edition.edition)}</time></a></p>}
+    <nav aria-label="Main">
+      {nav.map(([path, text]) => <a href={url(path)} aria-current={current === path ? 'page' : undefined}>{text}</a>)}
+    </nav>
+  </div>
+  <Title class="name"><a href={url()}>Lattice Daily</a></Title>
+</header>
+<style>
+  header { max-width: calc(var(--wide) + 2 * var(--margin)); margin-inline: auto; padding: 0.875rem var(--margin) 0; text-align: center; }
+  .meta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 1.25rem; padding-block: 0.125rem; border-block: var(--thin); font-size: 0.6875rem; letter-spacing: 0.06em; }
+  .meta a { display: inline-block; padding-block: 0.3rem; text-decoration: none; }
+  .meta a:hover, .meta a[aria-current] { text-decoration: underline; text-underline-offset: 0.35em; }
+  nav { display: flex; gap: 1.25rem; }
+  .name { margin-top: 0.875rem; padding-bottom: 1rem; border-bottom: 3px double var(--line); font: 400 var(--t-masthead)/1 var(--font-masthead); letter-spacing: 0; }
+  .name a { text-decoration: none; white-space: nowrap; }
+  .name a:hover { color: inherit; }
+  @media (min-width: 720px) {
+    /* two equal sides keep the date in the exact centre */
+    .meta::before, nav { content: ''; flex: 1; }
+    nav { justify-content: flex-end; }
+  }
+</style>

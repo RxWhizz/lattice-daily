@@ -3,9 +3,8 @@ import Page from '../layouts/Page.astro';
 import { live, url } from '../lib/data';
 ---
 <Page title="Page not found" description="This page does not exist." index={false}>
-  <section class="band">
+  <div class="page">
     <h1>There is no page here</h1>
-    <p>The address may be mistyped. {live ? <>Try the <a href={url('archive/')}>archive</a> or the <a href={url('search/')}>search</a>.</> : <>Go to the <a href={url()}>home page</a>.</>}</p>
-  </section>
+    <p class="standfirst">The address may be mistyped. {live ? <>Try the <a href={url('archive/')}>archive</a> or the <a href={url('search/')}>search</a>.</> : <>Go to the <a href={url()}>home page</a>.</>}</p>
+  </div>
 </Page>
-<style>p { margin-top: 16px; }</style>

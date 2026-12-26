@@ -3,9 +3,9 @@ import Page from '../layouts/Page.astro';
 import { live, url } from '../lib/data';
 ---
 <Page title="About" description="How Lattice Daily chooses, labels and summarises papers, and what it cannot do." current="about/">
-  <section class="band">
+  <div class="page prose">
     <h1>About Lattice Daily</h1>
-    <p class="lead">Every arXiv announcement brings hundreds of papers. Lattice Daily reads the abstracts, labels them by topic and picks ten that deserve attention beyond their niche.</p>
+    <p class="standfirst">Every arXiv announcement brings hundreds of papers. Lattice Daily reads the abstracts, labels them by topic and picks ten that deserve attention beyond their niche.</p>
 
     <h2>How an edition is made</h2>
     <ol>
@@ -33,11 +33,10 @@ import { live, url } from '../lib/data';
 
     <h2>Corrections</h2>
     <p>Found a wrong label or summary? <a href="https://github.com/RxWhizz/lattice-daily/issues">Open an issue on GitHub</a>.{live && <> New editions are also available by <a href={url('rss.xml')}>RSS</a>.</>}</p>
-  </section>
+  </div>
 </Page>
 <style>
-  h1 { font-size: clamp(1.9rem, 4.6vw, 2.8rem); }
-  .lead { font-size: 1.2rem; margin-top: 16px; }
-  h2 { margin: 38px 0 12px; }
-  ol, ul { margin: 0; padding-inline-start: 1.3em; display: grid; gap: 10px; max-width: 68ch; }
+  .prose h2 { margin: 2.25rem 0 0.75rem; font-size: 1.5rem; }
+  .prose :is(ol, ul) { padding-inline-start: 1.3em; display: grid; gap: 0.6rem; }
+  .prose li::marker { color: var(--accent); font-family: var(--font-title); }
 </style>

@@ -1,18 +1,18 @@
 ---
-import Hero from '../components/Hero.astro';
+import Lattice from '../components/Lattice.astro';
 import Picks from '../components/Picks.astro';
 import Soon from '../components/Soon.astro';
+import Tldr from '../components/Tldr.astro';
 import Page from '../layouts/Page.astro';
 import { editionUrl, editions } from '../lib/data';
 const today = editions[0];
 ---
 <Page description="Ten new arXiv papers worth your time, every announcement day: AI, coding, materials, computational physics and quantum science." current="">
   {today ? (
-    <Hero edition={today} />
-    <section class="band" aria-label="Picks of the day">
-      <Picks edition={today} />
-      <p class="more"><a class="button" href={`${editionUrl(today)}#all`}>See all {today.papers.length} papers</a></p>
-    </section>
+    <Tldr edition={today} />
+    <Picks edition={today} />
+    <Lattice edition={today} />
+    <p class="more"><a class="go" href={`${editionUrl(today)}#all`}>See all {today.papers.length} papers <span aria-hidden="true">→</span></a></p>
   ) : <Soon />}
 </Page>
-<style>.more { margin-top: 20px; }</style>
+<style>.more { padding-block: 1rem; }</style>

@@ -1,41 +1,31 @@
 ---
-import { authorLine, figure, paperUrl, picksOf, teaser, tight, type Edition } from '../lib/data';
-import { tex, unit } from '../lib/tex';
+// The picks: the first one opens the paper, the others follow it.
+import { authorLine, fieldName, fieldUrl, paperUrl, picksOf, teaser, type Edition } from '../lib/data';
+import { tex } from '../lib/tex';
+import Key from './Key.astro';
 import Topics from './Topics.astro';
 interface Props { edition: Edition }
 const picks = picksOf(Astro.props.edition);
 ---
-<ol>
-  {picks.map((p) => (
-    <li>
-      <article>
-        <div class="text">
-          <h2><a href={paperUrl(p)} set:html={tex(p.title)} /></h2>
-          <p class="soft small">{authorLine(p)}</p>
-          <p set:html={tex(teaser(p))} />
-          <Topics paper={p} />
-        </div>
-        {p.results[0] && (
-          <p class="key">
-            <strong>{figure(p.results[0])}{p.results[0].unit && <small class:list={[{ tight: tight(p.results[0]) }]}>{unit(p.results[0].unit)}</small>}</strong>
-            <span set:html={tex(p.results[0].metric)} />
-          </p>
-        )}
-      </article>
-    </li>
-  ))}
-</ol>
+{picks.map((p, i) => (
+  <article class:list={{ lead: i === 0 }}>
+    <p class="ui">{p.field ? <a class="field" href={fieldUrl(p)}>{fieldName(p.field)}</a> : <span class="field">{fieldName(null)}</span>}</p>
+    <h2><a class="headline" href={paperUrl(p)} set:html={tex(p.title)} /></h2>
+    <p class="byline">{authorLine(p)}</p>
+    <p class:list={['text', { dropcap: i === 0 }]} set:html={tex(teaser(p))} />
+    {p.results[0] && <Key result={p.results[0]} />}
+    <Topics paper={p} />
+    {i === 0 && <a class="go" href={paperUrl(p)}>Read the full entry <span aria-hidden="true">→</span></a>}
+  </article>
+))}
 <style>
-  ol { list-style: none; margin: 0; padding: 0; }
-  li + li article { border-top: 1px solid var(--line); }
-  article { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 14px 56px; padding-block: 30px; }
-  li:first-child article { padding-top: 0; }
-  .text { display: grid; gap: 10px; align-content: start; }
-  h2 a { color: var(--ink); text-decoration: none; }
-  h2 a:hover { color: var(--link); text-decoration: underline; }
-  .key { align-self: start; display: grid; gap: 4px; font-size: 0.93rem; line-height: 1.35; color: var(--soft); padding-top: 4px; }
-  .key strong { color: var(--link); font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1; font-weight: 750; letter-spacing: -0.02em; overflow-wrap: anywhere; }
-  .key small { font-size: 1.05rem; font-weight: 650; letter-spacing: 0; margin-inline-start: 0.35em; }
-  .key small.tight { font-size: 0.62em; margin-inline-start: 0.06em; }
-  @media (max-width: 760px) { article { grid-template-columns: minmax(0, 1fr); padding-block: 24px; } }
+  article { padding-block: var(--rhythm); border-bottom: var(--thin); }
+  h2 { margin: 0.6rem 0 0.7rem; font-size: var(--t-headline); }
+  .text { margin-top: 0.7rem; font-size: 1.0625rem; line-height: 1.6; }
+  .lead { padding-top: 2.5rem; }
+  .lead h2 { margin: 0.75rem 0 1rem; font-size: var(--t-lead); line-height: 1.1; }
+  .lead .text { margin-top: 1.5rem; font-size: var(--t-text); line-height: 1.65; }
+  article :global(.key) { margin-top: 1.25rem; }
+  article :global(.topics) { margin-top: 1rem; }
+  .go { margin-top: 0.75rem; }
 </style>

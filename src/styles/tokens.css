@@ -1,0 +1,24 @@
+/* The look of a printed paper, shared with The Morning Weights. */
+:root {
+  color-scheme: light;
+  --paper: #f4efe6;
+  --ink: #1c1917;
+  --soft: #57534e;
+  --line: #d6cec2;
+  --accent: #9a3412;
+  --dot: #b9ad9b;
+  --mark: #ecd3bf;
+
+  /* The --font-* families are defined in astro.config.mjs */
+  --t-masthead: clamp(2.75rem, 7vw, 3.5rem);
+  --t-lead: clamp(1.75rem, 4vw, 2.5rem);
+  --t-headline: clamp(1.4rem, 3vw, 1.75rem);
+  --t-text: 1.125rem;
+
+  --column: 720px;
+  --wide: 780px;
+  --margin: 1.25rem;
+  --rhythm: 2rem;
+  --thin: 1px solid var(--line);
+}
+@media (min-width: 640px) { :root { --margin: 2rem; } }

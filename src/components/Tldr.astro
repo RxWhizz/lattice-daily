@@ -1,0 +1,21 @@
+---
+// Opens the edition: each pick in one sentence, the first of its summary.
+import { paperUrl, picksOf, type Edition } from '../lib/data';
+import { gist } from '../lib/gist';
+import { tex } from '../lib/tex';
+interface Props { edition: Edition }
+const picks = picksOf(Astro.props.edition);
+---
+<section aria-labelledby="tldr">
+  <h2 id="tldr" class="ui head">TL;DR</h2>
+  <ul>
+    {picks.map((p) => <li><a class="headline" href={paperUrl(p)} set:html={tex(p.summary ? gist(p.summary) : p.title)} /></li>)}
+  </ul>
+</section>
+<style>
+  section { padding-block: 1.75rem 2rem; border-bottom: var(--thin); }
+  ul { margin-top: 1rem; list-style: none; }
+  li { position: relative; padding-left: 1.25rem; font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
+  li + li { margin-top: 0.65rem; }
+  li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent); }
+</style>

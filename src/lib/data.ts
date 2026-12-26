@@ -70,6 +70,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 export const url = (path = '') => base + path;
 export const slug = (p: Paper) => p.arxiv_id.replaceAll('/', '_');
 export const paperUrl = (p: Paper) => url(`paper/${slug(p)}/`);
+/** Every paper of the same field, newest first. */
+export const fieldUrl = (p: Paper) => url(`search/?field=${encodeURIComponent(fieldName(p.field))}`);
 export const editionUrl = (e: Edition) => url(`edition/${e.edition}/`);
 export const arxivUrl = (p: Paper) => `https://arxiv.org/abs/${p.arxiv_id}`;
 

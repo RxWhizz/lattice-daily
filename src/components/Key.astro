@@ -1,0 +1,8 @@
+---
+// A figure of the paper: the number stands out, then what it measures.
+import { figure, tight, type Result } from '../lib/data';
+import { tex, unit } from '../lib/tex';
+interface Props { result: Result }
+const { result: r } = Astro.props;
+---
+<p class="key"><strong>{figure(r)}{r.unit && `${tight(r) ? '' : ' '}${unit(r.unit)}`}</strong> <Fragment set:html={tex(r.metric)} /></p>

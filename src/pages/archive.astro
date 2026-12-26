@@ -5,28 +5,28 @@ import { tex } from '../lib/tex';
 const months = [...new Set(editions.map((e) => monthName(e.edition)))];
 ---
 <Page title="Archive" description="Every edition of Lattice Daily: new arXiv papers in AI, coding, materials, computational physics and quantum science, day by day." current="archive/" index={editions.length > 0}>
-  <section class="band">
+  <div class="page">
     <h1>Archive</h1>
+    <p class="standfirst">{editions.length ? 'Every edition of Lattice Daily, newest first.' : 'The first edition is on its way.'}</p>
     {months.map((m) => (
-      <h2>{m}</h2>
+      <h2 class="ui head">{m}</h2>
       <ul>
         {editions.filter((e) => monthName(e.edition) === m).map((e) => (
           <li>
-            <a href={editionUrl(e)}>{longDate(e.edition).replace(/ \d{4}$/, '')}</a>
-            <p set:html={tex(picksOf(e)[0]?.title ?? '')} />
-            <span class="small soft">{e.papers.length} papers</span>
+            <h3><a class="headline" href={editionUrl(e)}>{longDate(e.edition)}</a></h3>
+            <p class="first" set:html={tex(picksOf(e)[0]?.title ?? '')} />
+            <p class="byline">{e.picks.length} picks from {e.papers.length} papers</p>
           </li>
         ))}
       </ul>
     ))}
-    {editions.length === 0 && <p>The first edition is on its way.</p>}
-  </section>
+  </div>
 </Page>
 <style>
-  h1 { font-size: clamp(1.9rem, 4.6vw, 2.8rem); }
-  h2 { margin-top: 34px; }
-  ul { list-style: none; padding: 0; margin: 12px 0 0; }
-  li { display: grid; grid-template-columns: 240px minmax(0, 1fr) auto; gap: 2px 32px; padding: 14px 0; border-top: 1px solid var(--line); }
-  li a { font-weight: 650; }
-  @media (max-width: 760px) { li { grid-template-columns: minmax(0, 1fr); } }
+  .head { padding-top: 2rem; }
+  ul { list-style: none; }
+  li { padding-block: 1.25rem; border-bottom: var(--thin); }
+  h3 { font-size: 1.375rem; }
+  .first { margin-top: 0.4rem; color: var(--soft); font-size: 1.0625rem; line-height: 1.5; }
+  .byline { margin-top: 0.4rem; }
 </style>

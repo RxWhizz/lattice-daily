@@ -1,24 +1,11 @@
 ---
-// Placeholder until the first edition is published: a lattice with a few points lit.
-const rows = 13, columns = 26;
-const lit = new Set([33, 88, 121, 159, 176, 214, 247, 283, 301, 322]);
-const points = Array.from({ length: rows * columns }, (_, i) => {
-  const r = Math.floor(i / columns);
-  return { x: 20 + (i % columns) * 40 + (r % 2) * 20, y: 20 + r * 35, lit: lit.has(i) };
-});
+// Placeholder until the first edition is published.
 ---
-<div class="hero band">
-  <h1>Discover what matters</h1>
-  <p class="lead">
+<div class="page">
+  <h2>Discover what matters</h2>
+  <p class="standfirst">
     Lattice Daily reads the new arXiv papers in AI, software, materials, computational physics and
     quantum science, and picks ten worth your time. The first edition is on its way.
   </p>
-  <svg viewBox="0 0 1060 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    {points.map((p) => <circle cx={p.x} cy={p.y} r={p.lit ? 12 : 9} class:list={[{ lit: p.lit }]} />)}
-  </svg>
 </div>
-<style>
-  svg { display: block; width: 100%; height: auto; min-height: 260px; margin-top: 40px; }
-  circle { fill: #4f73ea; }
-  .lit { fill: var(--lemon); }
-</style>
+<style>h2 { font-size: var(--t-lead); }</style>
