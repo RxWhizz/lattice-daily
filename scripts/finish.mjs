@@ -44,7 +44,18 @@ for (const page of pages) {
     const file = path.endsWith('/') ? join(target, 'index.html') : target;
     if (!path.startsWith(base) || !existsSync(file)) problems.push(`${page}: broken link ${link}`);
   }
-  if (/<script(?![^>]*\bsrc=)[^>]*>/.test(html)) problems.push(`${page}: inline script`);
+  // structured data for search engines is not code: browsers never run it
+  if (/<script(?![^>]*\bsrc=)(?! type="application\/ld\+json")[^>]*>/.test(html)) problems.push(`${page}: inline script`);
+}
+if (live) {
+  const map = readFileSync(join(out, 'sitemap.xml'), 'utf8');
+  const listed = [...map.matchAll(/<loc>https:\/\/[^/]+([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (listed.length < 4) problems.push(`the sitemap lists ${listed.length} pages`);
+  for (const path of listed) {
+    const file = join(out, path.slice(base.length), 'index.html');
+    if (!existsSync(file)) problems.push(`sitemap: ${path} does not exist`);
+    else if (readFileSync(file, 'utf8').includes('content="noindex"')) problems.push(`sitemap: ${path} is hidden from search engines`);
+  }
 }
 if (problems.length) {
   console.error(problems.slice(0, 20).join('\n'));

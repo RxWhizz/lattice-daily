@@ -2,8 +2,8 @@
 import Hero from '../../components/Hero.astro';
 import Picks from '../../components/Picks.astro';
 import Page from '../../layouts/Page.astro';
-import { byField, editions, longDate, nodeName, paperUrl, type Edition } from '../../lib/data';
-import { tex } from '../../lib/tex';
+import { brief, byField, editions, longDate, nodeName, paperUrl, picksOf, url, type Edition } from '../../lib/data';
+import { plain, tex } from '../../lib/tex';
 
 export function getStaticPaths() {
   return editions.map((edition) => ({ params: { date: edition.edition }, props: { edition } }));
@@ -12,7 +12,7 @@ const { edition } = Astro.props as { edition: Edition };
 const groups = byField(edition.papers);
 const picks = new Set(edition.picks);
 ---
-<Page title={longDate(edition.edition)} description={`${edition.picks.length} picks and ${edition.papers.length} analysed arXiv papers announced on ${longDate(edition.edition)}.`}>
+<Page title={`New arXiv papers, ${longDate(edition.edition)}`} description={brief(`${edition.picks.length} picks from ${edition.papers.length} arXiv papers: ${picksOf(edition).map((p) => plain(p.title)).join('; ')}`)} trail={[['Lattice Daily', url()], ['Archive', url('archive/')]]}>
   <Hero edition={edition} />
   <section class="band" aria-label="Picks of the day"><Picks edition={edition} /></section>
   <section class="band all" id="all">

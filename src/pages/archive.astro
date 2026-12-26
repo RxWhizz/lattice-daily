@@ -4,7 +4,7 @@ import { editionUrl, editions, longDate, monthName, picksOf } from '../lib/data'
 import { tex } from '../lib/tex';
 const months = [...new Set(editions.map((e) => monthName(e.edition)))];
 ---
-<Page title="Archive" description="Every edition of Lattice Daily." current="archive/" index={editions.length > 0}>
+<Page title="Archive" description="Every edition of Lattice Daily: new arXiv papers in AI, coding, materials, computational physics and quantum science, day by day." current="archive/" index={editions.length > 0}>
   <section class="band">
     <h1>Archive</h1>
     {months.map((m) => (

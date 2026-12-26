@@ -92,6 +92,12 @@ export function teaser(p: Paper): string {
   return end < words.length ? `${words.slice(0, end).join(' ')} …` : p.abstract;
 }
 
+/** A description for search results: whole words, up to the length Google shows. */
+export function brief(text: string, max = 160): string {
+  if (text.length <= max) return text;
+  return `${text.slice(0, max - 1).replace(/\s+\S*$/, '').replace(/[,;:.]$/, '')}…`;
+}
+
 export function authorLine(p: Paper, max = 3): string {
   const names = p.authors.slice(0, max).join(', ');
   return p.authors.length > max ? `${names} and ${p.authors.length - max} more` : names;

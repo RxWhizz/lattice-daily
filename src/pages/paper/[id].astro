@@ -1,7 +1,7 @@
 ---
 import Topics from '../../components/Topics.astro';
 import Page from '../../layouts/Page.astro';
-import { arxivUrl, editionUrl, editions, fieldName, figure, longDate, nodeName, shortDate, slug, tight, type Edition, type Paper } from '../../lib/data';
+import { arxivUrl, brief, editionUrl, editions, fieldName, figure, longDate, nodeName, shortDate, slug, tight, url, type Edition, type Paper } from '../../lib/data';
 import { plain, tex, unit } from '../../lib/tex';
 
 export function getStaticPaths() {
@@ -16,7 +16,7 @@ const title = plain(p.title);
 const type = p.article_type ? nodeName(p.article_type) : null;
 const facts = [type, p.code_released && 'Code released', p.dataset_released && 'Dataset released'].filter(Boolean);
 ---
-<Page title={title} description={plain(p.summary ?? p.abstract).slice(0, 220)}>
+<Page title={title} description={brief(plain(p.summary ?? p.abstract))} trail={[['Lattice Daily', url()], [longDate(edition.edition), editionUrl(edition)]]}>
   <article class="band" data-pagefind-body>
     <p class="small"><a href={editionUrl(edition)}>{longDate(edition.edition)}</a></p>
     <h1 data-pagefind-meta="title[data-title]" data-title={title} set:html={tex(p.title)} />

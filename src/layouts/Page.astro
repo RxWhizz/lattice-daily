@@ -3,10 +3,21 @@ import '@fontsource-variable/schibsted-grotesk';
 import './site.css';
 import { live, url } from '../lib/data';
 
-interface Props { title?: string; description: string; current?: string; index?: boolean }
-const { title, description, current, index = true } = Astro.props;
-const full = title ? `${title} | Lattice Daily` : 'Lattice Daily';
+/** `trail`: the pages above this one, which Google shows in place of the address. */
+interface Props { title?: string; description: string; current?: string; index?: boolean; trail?: [name: string, path: string][] }
+const { title, description, current, index = true, trail = [] } = Astro.props;
+const full = title ? `${title} | Lattice Daily` : 'Lattice Daily: ten new arXiv papers worth your time';
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const crumbs = trail.length > 0 && JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [...trail, [title]].map(([name, path], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name,
+    ...(path !== undefined && { item: new URL(path, Astro.site).href }),
+  })),
+}).replaceAll('<', '\\u003c');
 const nav = live
   ? [['', 'Today'], ['archive/', 'Archive'], ['search/', 'Search'], ['about/', 'About']]
   : [['', 'Home'], ['about/', 'About']];
@@ -22,6 +33,7 @@ const policy = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-
     <meta name="description" content={description} />
     <meta property="og:title" content={title ?? 'Lattice Daily'} />
     <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Lattice Daily" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#1747d1" />
@@ -29,6 +41,7 @@ const policy = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={url('icon.svg')} />
     {live && <link rel="alternate" type="application/rss+xml" title="Lattice Daily" href={url('rss.xml')} />}
+    {crumbs && <script is:inline type="application/ld+json" set:html={crumbs} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
